@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Malipo : paie en ligne avec ton mobile money</title>
+<meta name="claude:search" content="Malipo, prototype d’application en français pour payer sur n’importe quel site (abonnements, assistants IA, presse, streaming, boost de publications, profils et pages) partout en Afrique avec le mobile money de chaque pays (M-Pesa, Orange Money, MTN MoMo, Wave, Telebirr…), grâce à une carte virtuelle. Écran de bienvenue avec bouton Découvrir, puis recherche et catalogue de sites. Paiements simulés pour l’instant. Propulsé par Haba Technologie.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#F1F5FA;--card:#FFFFFF;--ink:#14213D;--mute:#5B6785;--line:#D6DEEA;--main:#1B2A6B;--sun:#FFC72C;--ok:#13795B;--warn:#8A4B00;--warnbg:#FFF1D6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--card:#172038;--ink:#EAF0FB;--mute:#9AA6C4;--line:#2A3558;--main:#AFC2FF;--ok:#4CD9A8;--warn:#FFD98A;--warnbg:#3A2C0C}}
+:root[data-theme="dark"]{--bg:#0E1424;--card:#172038;--ink:#EAF0FB;--mute:#9AA6C4;--line:#2A3558;--main:#AFC2FF;--ok:#4CD9A8;--warn:#FFD98A;--warnbg:#3A2C0C}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:12px 16px 24px}
+h1{font-size:28px;line-height:1.15;margin:0 0 10px;letter-spacing:-.4px}
+h2{font-size:20px;margin:22px 0 10px}
+p{margin:0 0 12px}
+button{font:inherit}
+.mute{color:var(--mute);font-size:14px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:4px 0 12px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--ink);font-weight:700;font-size:20px;cursor:pointer;padding:0}
+.bm{width:36px;height:36px;border-radius:10px;background:var(--sun);color:#14213D;display:grid;place-items:center;font-weight:800}
+.hero{background:linear-gradient(145deg,#1B2A6B,#2E4BB8);color:#fff;border-radius:22px;padding:24px 20px}
+.hero p{color:#DCE5FF}
+.welcome{text-align:center;padding:44px 20px 32px;background:radial-gradient(circle at 85% 8%,rgba(255,199,44,.35),transparent 42%),radial-gradient(circle at 10% 95%,rgba(255,255,255,.12),transparent 40%),linear-gradient(145deg,#1B2A6B,#2E4BB8)}
+.welcome h1{font-size:46px;letter-spacing:-1px;margin:0}
+.welcome .kick{color:#FFC72C;font-weight:700;letter-spacing:.5px;margin:16px 0 0}
+.welcome .slogan{font-size:19px;color:#fff;font-weight:700;margin:8px 0 12px}
+.logo-big{display:inline-block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.hero .btn{margin-top:14px}
+.btn{display:block;width:100%;margin-top:18px;padding:15px;border:0;border-radius:14px;background:var(--sun);color:#14213D;font-weight:700;font-size:17px;cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--main);border:2px solid var(--line);margin-top:10px}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,input:focus-visible,.brand:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+input,select{width:100%;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+label{display:block;font-weight:700;margin:16px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#14213D;font-weight:700}
+.list{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer}
+.opt[aria-pressed="true"]{border-color:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 35%,transparent)}
+.logo{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.tag{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.steps{display:grid;gap:10px}
+.steps div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.steps b{display:block}
+.bar{display:flex;gap:6px;margin:4px 0 18px}
+.bar i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.bar i.on{background:var(--sun)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 14px}
+.sum{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 14px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sum div:last-child{border:0;font-weight:700}
+.card{background:linear-gradient(135deg,#1B2A6B,#2E4BB8);color:#fff;border-radius:18px;padding:20px;margin:6px 0 14px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.card .num{font:600 21px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px}
+.card .row{display:flex;justify-content:space-between;font-size:14px}
+.card .chipc{width:42px;height:30px;border-radius:6px;background:var(--sun)}
+.copy{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.copy button{border:0;background:var(--main);color:var(--card);border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
+.ok{color:var(--ok)}
+.spin{width:44px;height:44px;border:5px solid var(--line);border-top-color:var(--sun);border-radius:50%;margin:30px auto;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.foot{text-align:center;color:var(--mute);font-size:14px;margin-top:30px;padding-top:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var CATS=["IA","Actualités","Streaming","Réseaux sociaux","Logiciels","Formations","Domaines"];
+var SITES="Claude|0,ChatGPT|0,Gemini|0,Grok|0,Perplexity|0,Midjourney|0,The New York Times|1,Le Monde|1,Jeune Afrique|1,The Economist|1,Financial Times|1,Medium|1,Substack|1,Netflix|2,Spotify|2,YouTube Premium|2,Disney+|2,Deezer|2,Apple Music|2,Facebook|3,Instagram|3,TikTok|3,YouTube|3,X (Twitter)|3,LinkedIn|3,Google One|4,Microsoft 365|4,Adobe|4,Canva|4,Notion|4,Zoom|4,GitHub|4,Coursera|5,Udemy|5,Duolingo|5,Namecheap|6,GoDaddy|6,Hostinger|6,Cloudflare|6".split(",").map(function(x){var p=x.split("|");return{n:p[0],c:+p[1]}});
+var PLANS={"Claude":[["Pro",20],["Max",100]],"ChatGPT":[["Plus",20],["Pro",200]],"Gemini":[["Google AI Pro",20]],"Grok":[["SuperGrok",30]],"Perplexity":[["Pro",20]]};
+var TYPES=["Abonnement","Boost de publication","Profil ou page","Autre paiement"];
+var PAYS="Bénin|🇧🇯|+229|MTN MoMo;Moov Money;Celtiis Cash~Burkina Faso|🇧🇫|+226|Orange Money;Moov Money~Cameroun|🇨🇲|+237|Orange Money;MTN MoMo~Congo-Brazzaville|🇨🇬|+242|MTN MoMo;Airtel Money~Côte d’Ivoire|🇨🇮|+225|Orange Money;MTN MoMo;Moov Money;Wave~Égypte|🇪🇬|+20|Vodafone Cash;Orange Cash~Éthiopie|🇪🇹|+251|Telebirr;M-Pesa;CBE Birr~Gabon|🇬🇦|+241|Airtel Money;Moov Money~Ghana|🇬🇭|+233|MTN MoMo;Telecel Cash;AirtelTigo Money~Guinée|🇬🇳|+224|Orange Money;MTN MoMo~Kenya|🇰🇪|+254|M-Pesa;Airtel Money~Madagascar|🇲🇬|+261|MVola;Orange Money;Airtel Money~Mali|🇲🇱|+223|Orange Money;Moov Money~Niger|🇳🇪|+227|Airtel Money;Orange Money;Moov Money~Nigeria|🇳🇬|+234|OPay;PalmPay;MoMo PSB (MTN)~Ouganda|🇺🇬|+256|MTN MoMo;Airtel Money~RD Congo|🇨🇩|+243|M-Pesa (Vodacom);Orange Money;Airtel Money;Afrimoney (Africell)~Rwanda|🇷🇼|+250|MTN MoMo;Airtel Money~Sénégal|🇸🇳|+221|Orange Money;Wave;Free Money~Tanzanie|🇹🇿|+255|M-Pesa;Airtel Money;Mixx by Yas;HaloPesa~Togo|🇹🇬|+228|T-Money;Moov Money~Tunisie|🇹🇳|+216|D17 (La Poste);Flouci~Zambie|🇿🇲|+260|MTN MoMo;Airtel Money".split("~").map(function(x){var p=x.split("|");return{n:p[0],f:p[1],d:p[2],o:p[3].split(";")}});
+var FRAIS=0.08;
+var S;function init(){S={v:"welcome",cat:-1,q:"",site:null,type:0,mt:0,lien:"",cible:"",nom:"",email:"",plan:-1,mode:0,op:null,pays:-1,tel:"",carte:null}}init();
+var app=document.getElementById("app");
+function LG(s){var i="lg"+s;return"<svg width='"+s+"' height='"+s+"' viewBox='0 0 64 64' role='img' aria-label='Logo Malipo'><defs><linearGradient id='"+i+"' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFE08A'/><stop offset='1' stop-color='#FFB400'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(#"+i+")'/><g transform='rotate(-8 32 32)'><rect x='10' y='19' width='44' height='28' rx='6' fill='#1B2A6B'/><rect x='10' y='26' width='44' height='5' fill='#FFC72C'/><rect x='16' y='36' width='9' height='6' rx='1.5' fill='#FFC72C'/><path d='M36 36q3 3 0 6M41 34q5 5 0 10' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round'/></g></svg>"}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function col(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return"hsl("+h+",55%,38%)"}
+function fmt(n){return n.toFixed(2).replace(".",",")+" $"}
+function tot(){return Math.round(S.mt*(1+FRAIS)*100)/100}
+function fin(){var d=new Date();d.setMonth(d.getMonth()+1);return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}
+function info(){var h="";
+ if(S.type===0)h+="<div><span>Compte</span><span>"+esc(S.email)+"</span></div>"+(S.plan>=0?"<div><span>Offre</span><span>"+PLANS[S.site.n][S.plan][0]+"</span></div>":"")+"<div><span>Valable jusqu’au</span><span>"+fin()+"</span></div>";
+ if(S.type===1||S.type===2)h+="<div><span>Profil ou page</span><span>"+esc(S.cible)+"</span></div>";
+ return h}
+function conseil(){var n=esc(S.site.n);
+ if(S.type===0)return"Connecte-toi à "+n+" avec "+esc(S.email)+" et paie avec cette carte. Ton abonnement est payé pour 1 mois, jusqu’au "+fin()+". Ensuite il s’arrête, sauf si tu repaies avec Malipo.";
+ if(S.type<3)return"Sur "+n+", clique sur « Booster », choisis "+fmt(S.mt)+" et paie avec cette carte pour « "+esc(S.cible)+" ».";
+ return"Utilise cette carte sur "+n+" pour finir ton paiement."}
+function sure(){return bar(3)+"<h2 style='margin-top:0'>Confirmer le paiement</h2><div class='note'>Vérifie bien avant de continuer.</div><p>Êtes-vous sûr de vouloir payer « "+TYPES[S.type].toLowerCase()+" » chez <b>"+esc(S.site.n)+"</b> ?</p><div class='sum'><div><span>Total à payer</span><span>"+fmt(tot())+"</span></div><div><span>Paiement par</span><span>"+esc(ope().n)+"</span></div></div><button class='btn' data-yes='1'>Oui, je confirme</button><button class='btn alt' data-go='recap'>Non, annuler</button>"}
+function pin(){return bar(3)+"<h2 style='margin-top:0'>Message de "+esc(ope().n)+"</h2><div class='sum' style='padding:14px'><p>Pour confirmer le paiement de <b>"+fmt(tot())+"</b> à Malipo, entre ton code secret.</p><input id='pin' type='password' inputmode='numeric' maxlength='5' placeholder='Code secret' autocomplete='off'></div><div class='note' style='margin-top:12px'>Simulation : n’entre jamais ton vrai code dans une appli. En vrai, ce message arrive sur ton téléphone, envoyé par ton opérateur.</div><button class='btn' data-pin='1'>Valider</button><button class='btn alt' data-go='recap'>Annuler</button>"}
+function ope(){return{n:S.op}}
+function bar(n){var h="<div class='bar'>";for(var i=1;i<=4;i++)h+="<i class='"+(i<=n?"on":"")+"'></i>";return h+"</div>"}
+function logo(n){return"<span class='logo' style='background:"+col(n)+"'>"+esc(n.charAt(0))+"</span>"}
+
+function lst(){
+ var q=S.q.trim().toLowerCase(),r=SITES.filter(function(s){return(S.cat<0||s.c===S.cat)&&(!q||s.n.toLowerCase().indexOf(q)>-1)}),h="";
+ r.forEach(function(s){h+="<button class='opt' data-site='"+SITES.indexOf(s)+"'>"+logo(s.n)+"<b>"+esc(s.n)+"</b><span class='tag'>"+CATS[s.c]+"</span></button>"});
+ if(q&&!r.some(function(s){return s.n.toLowerCase()===q}))h+="<button class='opt' data-custom='1'>"+logo(S.q.trim())+"<span><b>Payer sur « "+esc(S.q.trim())+" »</b><br><span class='mute'>Ce site n’est pas dans la liste ? Ajoute-le.</span></span></button>";
+ return h||"<p class='mute'>Aucun site trouvé.</p>"}
+
+function welcome(){return"<div class='hero welcome'><div class='logo-big'>"+LG(96)+"</div><p class='kick'>Bienvenue sur</p><h1>Malipo</h1><p class='slogan'>Ton mobile money, partout en ligne.</p><p>Partout en Afrique, paie sur les sites du monde entier avec le mobile money de ton pays, sans compte bancaire.</p><div class='chips' style='justify-content:center'>"+["Partout en Afrique","Mobile money","Carte virtuelle"].map(function(x){return"<span class='chip' style='background:rgba(255,255,255,.14);border-color:transparent;color:#fff;cursor:default'>"+x+"</span>"}).join("")+"</div><button class='btn' data-go='home'>Découvrir les plateformes →</button></div>"}
+function home(){
+ var h="<h1>Découvre les plateformes</h1>"
+ +"<p class='mute'>Choisis le site où tu veux payer, ou cherche-le par son nom.</p><input id='q' type='search' placeholder='Rechercher un site (Netflix, Facebook, Claude…)' value='"+esc(S.q)+"' autocomplete='off'>"
+ +"<div class='chips'><button class='chip' data-cat='-1' aria-pressed='"+(S.cat<0)+"'>Tous</button>";
+ CATS.forEach(function(c,i){h+="<button class='chip' data-cat='"+i+"' aria-pressed='"+(S.cat===i)+"'>"+c+"</button>"});
+ h+="</div><div class='list' id='res'>"+lst()+"</div>"
+ +"<h2>Comment ça marche</h2><div class='steps'><div><b>1. Choisis le site et le montant</b>Abonnement, boost, profil, page ou autre paiement en ligne.</div><div><b>2. Choisis ton pays et paie</b>Avec le mobile money de ton pays : M-Pesa, Orange Money, MTN MoMo, Wave, Telebirr et bien d’autres.</div><div><b>3. Reçois ta carte virtuelle</b>Tu l’utilises tout de suite sur le site de ton choix.</div></div>"
+ +"<p class='mute' style='margin-top:12px'>Malipo sert aux paiements en ligne (abonnements, services, boosts). Il ne sert pas à commander des produits.</p>";
+ return h}
+
+function detailAncien(){
+ var h=bar(1)+"<h2 style='margin-top:0'>Payer sur "+esc(S.site.n)+"</h2><label>Que veux-tu payer ?</label><div class='chips'>";
+ TYPES.forEach(function(t,i){h+="<button class='chip' data-type='"+i+"' aria-pressed='"+(S.type===i)+"'>"+t+"</button>"});
+ h+="</div><label for='lien'>Lien de la page, du profil ou de la publication (facultatif)</label><input id='lien' placeholder='https://…' value='"+esc(S.lien)+"'>"
+ +"<label for='mt'>Montant à payer au site, en dollars</label><input id='mt' type='text' inputmode='decimal' placeholder='Ex. 10' value='"+(S.mt||"")+"'>"
+ +"<div class='chips'>"+[5,10,20,50].map(function(m){return"<button class='chip' data-m='"+m+"'>"+m+" $</button>"}).join("")+"</div>"
+ +"<p class='mute'>Vérifie le prix exact sur le site avant de payer.</p><button class='btn' data-next='1'>Continuer</button><button class='btn alt' data-go='home'>Retour</button>";
+ return h}
+
+function detail(){
+ var n=S.site.n,t=S.type,pl=PLANS[n],fixe=t===0&&pl,h=bar(1)+"<h2 style='margin-top:0'>Payer sur "+esc(n)+"</h2><label>Que veux-tu payer ?</label><div class='chips'>";
+ TYPES.forEach(function(x,i){h+="<button class='chip' data-type='"+i+"' aria-pressed='"+(t===i)+"'>"+x+"</button>"});
+ h+="</div>";
+ if(t===0){
+  if(pl){h+="<label>Choisis ton offre</label><div class='list'>";pl.forEach(function(p,i){h+="<button class='opt' data-plan='"+i+"' aria-pressed='"+(S.plan===i)+"'><b>"+p[0]+"</b><span class='tag'>"+fmt(p[1])+" par mois</span></button>"});h+="</div><p class='mute' style='margin-top:8px'>Prix indicatifs : vérifie-les sur le site.</p>"}
+  h+="<label for='nom'>Nom de ton compte</label><input id='nom' value='"+esc(S.nom)+"'><label for='email'>E-mail de ton compte "+esc(n)+"</label><input id='email' type='email' inputmode='email' placeholder='nom@exemple.com' value='"+esc(S.email)+"'>";
+ }else if(t<3){
+  h+="<label for='cible'>Nom de ton profil ou de ta page</label><input id='cible' value='"+esc(S.cible)+"'><label for='lien'>Lien de la publication (facultatif)</label><input id='lien' placeholder='https://…' value='"+esc(S.lien)+"'>";
+ }else h+="<label for='lien'>Lien ou référence (facultatif)</label><input id='lien' placeholder='https://…' value='"+esc(S.lien)+"'>";
+ h+="<label for='mt'>"+(fixe?"Montant de l’offre":t===0?"Montant de l’abonnement, en dollars":t===3?"Montant, en dollars":"Montant proposé par "+esc(n)+", en dollars")+"</label><input id='mt' type='text' inputmode='decimal' placeholder='Ex. 5' value='"+(S.mt||"")+"'"+(fixe?" readonly":"")+">";
+ if(!fixe)h+="<div class='chips'>"+[5,10,20,50].map(function(m){return"<button class='chip' data-m='"+m+"'>"+m+" $</button>"}).join("")+"</div>";
+ if(t===1||t===2)h+="<p class='mute'>Prends exactement le montant que "+esc(n)+" te propose. On ne peut pas payer moins.</p>";
+ return h+"<button class='btn' data-next='1'>Continuer</button><button class='btn alt' data-go='home'>Retour</button>"}
+function oper(){
+ var h=bar(2)+"<h2 style='margin-top:0'>Comment veux-tu payer ?</h2><div class='chips'><button class='chip' data-mode='0' aria-pressed='"+(S.mode===0)+"'>Carte virtuelle</button><button class='chip' data-mode='1' disabled style='opacity:.5;cursor:not-allowed'>Malipo (bientôt)</button></div><label for='pays'>Dans quel pays es-tu ?</label><select id='pays'><option value='-1'>Choisis ton pays</option>"+PAYS.map(function(p,i){return"<option value='"+i+"'"+(S.pays===i?" selected":"")+">"+p.f+" "+p.n+"</option>"}).join("")+"</select><div class='list' style='margin-top:14px'>";
+ if(S.pays<0)h+="<p class='mute'>Choisis ton pays pour voir les réseaux de mobile money disponibles.</p>";else PAYS[S.pays].o.forEach(function(o,i){h+="<button class='opt' aria-pressed='"+(S.op===o)+"' data-op='"+i+"'>"+logo(o)+"<b>"+esc(o)+"</b></button>"});
+ return h+"</div><label for='tel'>Ton numéro de téléphone</label><input id='tel' type='tel' inputmode='tel' placeholder='"+(S.pays<0?"Ton numéro":PAYS[S.pays].d+" …")+"' value='"+esc(S.tel)+"'><button class='btn' data-next='2'>Continuer</button><button class='btn alt' data-go='detail'>Retour</button>"}
+
+function recap(){
+ return bar(3)+"<h2 style='margin-top:0'>Vérifie ton paiement</h2><div class='sum'><div><span>"+esc(S.site.n)+" : "+TYPES[S.type].toLowerCase()+"</span><span>"+fmt(S.mt)+"</span></div>"+info()+"<div><span>Frais de service (8 %)</span><span>"+fmt(tot()-S.mt)+"</span></div><div><span>Paiement par</span><span>"+esc(ope().n)+" ("+PAYS[S.pays].n+")</span></div><div><span>Total à payer</span><span>"+fmt(tot())+"</span></div></div>"
+ +"<p class='mute' style='margin-top:12px'>Une demande de confirmation sera envoyée au "+esc(S.tel)+".</p><button class='btn' data-pay='1'>Payer "+fmt(tot())+"</button><button class='btn alt' data-go='op'>Retour</button>"}
+
+function cp(nom,v){return"<div class='copy'><span><span class='mute'>"+nom+"</span><br><b>"+v+"</b></span><button data-copie='"+v+"'>Copier</button></div>"}
+function carte(){var c=S.carte;
+ return bar(4)+"<h2 class='ok' style='margin-top:0'>Paiement reçu</h2><div class='note'>Version d’essai : cette carte est fictive et ne marche sur aucun site.</div><div class='card'><div class='chipc'></div><div class='num'>"+c.num+"</div><div class='row'><span>Valide "+c.exp+"</span><span>CVV "+c.cvv+"</span></div></div>"
+ +cp("Numéro",c.num.replace(/ /g,""))+cp("Expiration",c.exp)+cp("CVV",c.cvv)
+ +"<p class='mute'>"+conseil()+"</p><button class='btn' data-go='new'>Nouveau paiement</button>"}
+
+function vue(keep){
+ var h="<div class='top'><button class='brand' data-go='home'>"+LG(36)+"Malipo</button></div>";
+ var v=S.v;
+ h+=v==="welcome"?welcome():v==="home"?home():v==="detail"?detail():v==="op"?oper():v==="recap"?recap():v==="sure"?sure():v==="pin"?pin():v==="wait"?bar(3)+"<h2>Paiement en cours…</h2><div class='spin' role='status'></div><p class='mute' style='text-align:center'>Confirme le paiement sur ton téléphone.</p>":carte();
+ app.innerHTML=h+"<div class='foot'>Propulsé par <b>Haba Technologie</b></div>";
+ if(!keep)window.scrollTo(0,0)}
+
+function msg(m){var d=document.querySelector(".note.err");if(d)d.remove();var n=document.createElement("div");n.className="note err";n.textContent=m;var b=app.querySelector(".bar");(b||app.children[1]).insertAdjacentElement("afterend",n)}
+function lire(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():null},z;if((z=g("cible"))!==null)S.cible=z;if((z=g("nom"))!==null)S.nom=z;if((z=g("email"))!==null)S.email=z;var a=document.getElementById("lien"),b=document.getElementById("mt"),c=document.getElementById("tel");
+ if(a)S.lien=a.value.trim();if(b)S.mt=parseFloat(b.value.replace(",","."))||0;if(c)S.tel=c.value.trim()}
+function alea(n){var s="";for(var i=0;i<n;i++)s+=Math.floor(Math.random()*10);return s}
+
+app.addEventListener("change",function(e){if(e.target.id==="pays"){lire();S.pays=+e.target.value;S.op=null;vue(1)}});
+app.addEventListener("input",function(e){if(e.target.id==="q"){S.q=e.target.value;document.getElementById("res").innerHTML=lst()}});
+app.addEventListener("click",function(e){
+ var t=e.target.closest("button");if(!t)return;var d=t.dataset;
+ if(d.cat!==undefined){S.cat=+d.cat;vue(1);return}
+ if(d.site!==undefined){S.site=SITES[+d.site];S.plan=-1;S.mt=0;S.v="detail";vue();return}
+ if(d.custom){S.site={n:S.q.trim(),c:-1};S.plan=-1;S.mt=0;S.v="detail";vue();return}
+ if(d.type!==undefined){lire();S.type=+d.type;S.plan=-1;S.mt=0;vue(1);return}
+ if(d.plan!==undefined){lire();S.plan=+d.plan;S.mt=PLANS[S.site.n][S.plan][1];vue(1);return}
+ if(d.mode!==undefined){S.mode=+d.mode;vue(1);return}
+ if(d.m){document.getElementById("mt").value=d.m;return}
+ if(d.op){lire();S.op=PAYS[S.pays].o[+d.op];vue(1);return}
+ if(d.copie){try{navigator.clipboard.writeText(d.copie);t.textContent="Copié"}catch(x){t.textContent="Copie à la main"}return}
+ if(d.go==="search"){var q=document.getElementById("q");q.scrollIntoView({block:"center"});q.focus();return}
+ if(d.go==="new"){init();S.v="home";vue();return}
+ if(d.go){lire();S.v=d.go;vue();return}
+ if(d.next==="1"){lire();if((S.type===1||S.type===2)&&!S.cible){msg("Entre le nom de ton profil ou de ta page.");return}if(S.type===0&&S.email.indexOf("@")<1){msg("Entre l’e-mail de ton compte "+S.site.n+".");return}if(S.type===0&&PLANS[S.site.n]&&S.plan<0){msg("Choisis ton offre.");return}if(S.mt<1){msg("Entre un montant d’au moins 1 $.");return}S.v="op";vue();return}
+ if(d.next==="2"){lire();if(S.pays<0||!S.op||S.tel.replace(/\D/g,"").length<8){msg("Choisis ton pays, ton réseau et entre un numéro valide.");return}S.v="recap";vue();return}
+ if(d.pay){S.v="sure";vue();return}
+ if(d.yes){S.v="pin";vue();return}
+ if(d.pin){var pv=document.getElementById("pin").value;if(!/^\d{4,5}$/.test(pv)){msg("Entre ton code secret à 4 chiffres (simulation).");return}S.v="wait";vue();setTimeout(function(){S.carte={num:"4000 "+alea(4)+" "+alea(4)+" "+alea(4),exp:"0"+(1+Math.floor(Math.random()*9))+"/29",cvv:alea(3)};S.v="carte";vue()},2500)}
+});
+vue();
+</script>
+</body>
+</html>
